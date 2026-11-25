@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Conexiones Web en una lámina</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+/* ──────────────────────────────────────────────────────────────────────
+   Lámina informativa · FORMAC Conexiones Web
+   Se abre escaneando un QR, así que la primera lectura es en un teléfono
+   en vertical: una sola columna, nada que se desborde, y las secciones
+   separadas como en una lámina de taller (línea de cota + rótulo).
+   ────────────────────────────────────────────────────────────────────── */
+
+:root{
+  --papel:#F2F6FA;
+  --carta:#FFFFFF;
+  --velo:#E8EFF6;
+  --tinta:#14263D;
+  --tinta-2:#41597A;
+  --acero:#70859F;
+  --linea:#D6E0EB;
+  --linea-2:#BFCEDE;
+  --naranja:#D94B1A;
+  --naranja-sv:#FDF0EA;
+  --ambar:#FAAF20;
+  --ambar-tx:#8A6103;
+  --ambar-sv:#FEF6E4;
+  --ok:#17875A;
+  --ok-sv:#E8F5EF;
+  --sombra:0 1px 2px rgba(20,38,61,.05), 0 8px 24px -14px rgba(20,38,61,.18);
+  --sobre-naranja:#FFFFFF;
+  --logo-claro:block;
+  --logo-oscuro:none;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papel:#0E1724;
+    --carta:#162334;
+    --velo:#1D2E42;
+    --tinta:#EAF1F8;
+    --tinta-2:#A9BDD4;
+    --acero:#7E93AC;
+    --linea:#27394F;
+    --linea-2:#345070;
+    --naranja:#FF7A47;
+    --naranja-sv:#30190F;
+    --ambar:#FAAF20;
+    --ambar-tx:#F0C25C;
+    --ambar-sv:#2C2410;
+    --ok:#4FC28D;
+    --ok-sv:#11291F;
+    --sombra:0 1px 2px rgba(0,0,0,.3), 0 10px 26px -14px rgba(0,0,0,.6);
+    --sobre-naranja:#1A0D06;
+    --logo-claro:none;
+    --logo-oscuro:block;
+  }
+}
+:root[data-theme="dark"]{
+  --papel:#0E1724;
+  --carta:#162334;
+  --velo:#1D2E42;
+  --tinta:#EAF1F8;
+  --tinta-2:#A9BDD4;
+  --acero:#7E93AC;
+  --linea:#27394F;
+  --linea-2:#345070;
+  --naranja:#FF7A47;
+  --naranja-sv:#30190F;
+  --ambar:#FAAF20;
+  --ambar-tx:#F0C25C;
+  --ambar-sv:#2C2410;
+  --ok:#4FC28D;
+  --ok-sv:#11291F;
+  --sombra:0 1px 2px rgba(0,0,0,.3), 0 10px 26px -14px rgba(0,0,0,.6);
+  --sobre-naranja:#1A0D06;
+  --logo-claro:none;
+  --logo-oscuro:block;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--papel);
+  color:var(--tinta);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  -webkit-text-size-adjust:100%;
+}
+img{max-width:100%;display:block}
+strong,b{font-weight:600;color:var(--tinta)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+
+/* ── Armazón ──────────────────────────────────────────────────────── */
+#hoja{
+  max-width:780px;
+  margin:0 auto;
+  padding:0 18px 0;
+  display:flex;
+  flex-direction:column;
+  gap:46px;
+}
+section{display:flex;flex-direction:column;gap:18px}
+
+h1,h2,h3{font-family:Archivo,"IBM Plex Sans",sans-serif;margin:0;text-wrap:balance}
+h1{font-weight:800;font-size:clamp(34px,9.2vw,56px);line-height:1.03;letter-spacing:-.022em}
+h2{font-weight:800;font-size:clamp(24px,6.2vw,34px);line-height:1.1;letter-spacing:-.018em}
+h3{font-weight:700;font-size:18px;line-height:1.25;letter-spacing:-.01em}
+p{margin:0}
+.bajada{color:var(--tinta-2);font-size:17px;line-height:1.62}
+
+/* Línea de cota con rótulo: el separador de secciones */
+.cota{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cota .rotulo{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--naranja);font-weight:500;line-height:1.5;
+  /* Rótulos largos envuelven en vez de empujar la hoja a lo ancho:
+     en un teléfono de 375 px un nowrap aquí desbordaba hasta 450. */
+  max-width:100%;
+}
+.cota .tramo{
+  flex:1 1 40px;min-width:40px;height:1px;background:var(--linea-2);position:relative;
+}
+.cota .tramo::after{
+  content:"";position:absolute;right:0;top:-3px;
+  width:1px;height:7px;background:var(--linea-2);
+}
+
+.cejilla{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--acero);
+}
+
+/* ── Rótulo superior e inferior (title block) ─────────────────────── */
+.rotulo-hoja{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:14px 0 13px;
+  border-bottom:1px solid var(--linea);
+  font-family:"IBM Plex Mono",monospace;
+  font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--acero);
+}
+.rotulo-hoja .logo{
+  width:10px;height:10px;border-radius:2px;flex:none;
+  background:linear-gradient(135deg,var(--ambar),var(--naranja));
+}
+.rotulo-hoja .marca{color:var(--tinta);font-weight:500;letter-spacing:.11em}
+.rotulo-hoja .der{margin-left:auto;display:flex;gap:14px}
+.rotulo-hoja{padding:16px 0 14px}
+.logo-formac{height:40px;width:auto}
+.logo-formac.claro{display:var(--logo-claro)}
+.logo-formac.oscuro{display:var(--logo-oscuro)}
+
+/* ── Tarjetas ─────────────────────────────────────────────────────── */
+.carta{
+  background:var(--carta);
+  border:1px solid var(--linea);
+  border-radius:4px;
+  box-shadow:var(--sombra);
+  padding:20px;
+  display:flex;flex-direction:column;gap:12px;
+}
+.carta .marca{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--naranja);
+}
+.carta p{font-size:15px;line-height:1.58;color:var(--tinta-2)}
+
+.rejilla{display:grid;gap:14px}
+@media (min-width:620px){
+  .rejilla.dos{grid-template-columns:1fr 1fr}
+  /* Las tres conexiones, una al lado de otra cuando hay ancho: en columna
+     cada imagen crecía hasta ocupar media pantalla de alto. */
+  .rejilla.tres{grid-template-columns:repeat(3,1fr)}
+  .rejilla.tres .carta h3{font-size:17px}
+}
+
+.figura{
+  border:1px solid var(--linea);
+  border-radius:3px;
+  background:var(--velo);
+  overflow:hidden;
+}
+.figura img{width:100%;height:auto}
+.pie-fig{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:11px;line-height:1.5;color:var(--acero);
+  padding:8px 10px;border-top:1px solid var(--linea);background:var(--carta);
+}
+.pie-fig b{color:var(--tinta-2);font-weight:500}
+
+/* ── Secuencia del flujo de trabajo ───────────────────────────────── */
+/* Numerada porque es de verdad una secuencia: el orden es el trabajo. */
+ol.flujo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+ol.flujo li{
+  display:grid;grid-template-columns:34px 1fr;gap:14px;
+  padding:0 0 18px;position:relative;
+}
+ol.flujo li::before{            /* el hilo que une los pasos */
+  content:"";position:absolute;left:16px;top:30px;bottom:0;
+  width:1px;background:var(--linea-2);
+}
+ol.flujo li:last-child{padding-bottom:0}
+ol.flujo li:last-child::before{display:none}
+ol.flujo .n{
+  width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--linea-2);background:var(--carta);
+  display:grid;place-items:center;
+  font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--naranja);
+  position:relative;z-index:1;
+}
+ol.flujo .txt{padding-top:4px}
+ol.flujo h3{margin-bottom:3px}
+ol.flujo p{font-size:15px;color:var(--tinta-2);line-height:1.55}
+
+ol.flujo.solo-titulos li{padding-bottom:12px;align-items:center}
+ol.flujo.solo-titulos li::before{top:34px}
+ol.flujo.solo-titulos .txt{padding-top:0}
+ol.flujo.solo-titulos h3{margin:0;font-size:17.5px}
+.validado{
+  margin:-8px 0 0;font-family:"IBM Plex Mono",monospace;font-size:12.5px;
+  letter-spacing:.03em;color:var(--ok);
+}
+
+/* ── Visor con explosión manejable ────────────────────────────────── */
+.visor-vivo{margin:0}
+.visor-vivo .marco{position:relative;aspect-ratio:1100/889;background:var(--velo)}
+.visor-vivo .marco img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity .18s linear;
+}
+.visor-vivo .marco img.on{opacity:1}
+.visor-vivo .pista{
+  position:absolute;right:12px;bottom:12px;z-index:2;pointer-events:none;   /* esquina vacía: no tapa la columna */
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.06em;
+  color:var(--naranja);background:color-mix(in srgb,var(--carta) 88%,transparent);
+  border:1px solid color-mix(in srgb,var(--naranja) 35%,transparent);
+  border-radius:999px;padding:5px 11px;
+  transition:opacity .4s ease;
+}
+.visor-vivo .pista.oculta{opacity:0}
+@media (prefers-reduced-motion: no-preference){
+  .visor-vivo .pista{animation:latido 2.4s ease-in-out infinite}
+  @keyframes latido{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
+}
+@media (prefers-reduced-motion: reduce){ .visor-vivo .marco img{transition:none} }
+.visor-vivo .mando{
+  display:flex;align-items:center;gap:14px;
+  padding:12px 16px;border-top:1px solid var(--linea);background:var(--carta);
+}
+.visor-vivo .mando label{
+  font-family:"IBM Plex Sans",sans-serif;font-size:13.5px;font-weight:600;color:var(--tinta);
+  white-space:nowrap;
+}
+.visor-vivo .mando output{font-size:13px;color:var(--acero);min-width:4ch;text-align:right}
+.visor-vivo input[type=range]{
+  flex:1;min-width:0;appearance:none;-webkit-appearance:none;
+  height:4px;border-radius:2px;background:var(--linea-2);cursor:pointer;
+}
+.visor-vivo input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+  background:var(--naranja);border:3px solid var(--carta);
+  box-shadow:0 1px 4px rgba(20,38,61,.35);
+}
+.visor-vivo input[type=range]::-moz-range-thumb{
+  width:16px;height:16px;border-radius:50%;border:3px solid var(--carta);
+  background:var(--naranja);box-shadow:0 1px 4px rgba(20,38,61,.35);
+}
+
+/* ── La invitación ────────────────────────────────────────────────── */
+.llamado{
+  background:var(--naranja-sv);
+  border:1px solid color-mix(in srgb,var(--naranja) 26%,transparent);
+  border-left:4px solid var(--naranja);
+  border-radius:4px;
+  padding:26px 24px 28px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.llamado .estado-previo{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--acero);
+}
+.llamado h2{font-size:clamp(30px,8.4vw,48px);line-height:1.02;letter-spacing:-.025em}
+.llamado .acento{color:var(--naranja)}
+
+/* ── Inscripción ──────────────────────────────────────────────────── */
+.inscripcion{
+  background:var(--carta);border:1px solid var(--linea);border-radius:4px;
+  box-shadow:var(--sombra);padding:20px;display:flex;flex-direction:column;gap:16px;
+}
+.inscripcion[hidden],.listo[hidden]{display:none!important}
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo label{font-size:14px;font-weight:600;color:var(--tinta)}
+.campo .opcional{font-weight:400;color:var(--acero);font-size:12.5px;margin-left:4px}
+.campo input{
+  font:inherit;font-size:16px;              /* 16 px: iOS no hace zoom al enfocar */
+  color:var(--tinta);background:var(--papel);
+  border:1px solid var(--linea-2);border-radius:4px;padding:12px 13px;
+  min-height:48px;width:100%;
+}
+.campo input::placeholder{color:var(--acero);opacity:.8}
+.campo input:focus{outline:2px solid var(--naranja);outline-offset:1px;border-color:transparent}
+.campo input[aria-invalid="true"]{border-color:var(--naranja)}
+.error{margin:0;font-size:14px;color:var(--naranja);font-weight:500}
+.boton{
+  font:inherit;font-family:Archivo,"IBM Plex Sans",sans-serif;font-weight:700;font-size:17px;
+  color:var(--sobre-naranja);background:var(--naranja);border:0;border-radius:4px;
+  min-height:52px;padding:14px 18px;cursor:pointer;letter-spacing:.005em;
+}
+a.boton{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.boton:hover{filter:brightness(1.06)}
+.boton:active{transform:translateY(1px)}
+.boton-sec{
+  font:inherit;font-size:14px;color:var(--tinta-2);background:transparent;
+  border:1px solid var(--linea-2);border-radius:4px;padding:9px 14px;cursor:pointer;
+  align-self:flex-start;
+}
+.letra-chica{margin:0;font-size:12.5px;line-height:1.5;color:var(--acero)}
+.listo{
+  background:var(--ok-sv);border:1px solid color-mix(in srgb,var(--ok) 30%,transparent);
+  border-left:4px solid var(--ok);border-radius:4px;padding:18px 20px;
+  display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--tinta-2);
+}
+.listo p{margin:0}
+.listo-tit{font-family:Archivo,sans-serif;font-weight:700;font-size:19px;color:var(--tinta)}
+.listo a{color:var(--naranja);font-weight:600}
+
+/* ── Datos duros ──────────────────────────────────────────────────── */
+.datos{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;
+  background:var(--linea);border:1px solid var(--linea);border-radius:4px;overflow:hidden;
+}
+@media (min-width:620px){ .datos{grid-template-columns:repeat(4,1fr)} }
+.datos .celda{background:var(--carta);padding:16px 14px;display:flex;flex-direction:column;gap:4px}
+.datos .cifra{
+  font-family:Archivo,sans-serif;font-weight:800;font-size:30px;line-height:1;
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+}
+.datos .pie{font-size:12.5px;line-height:1.35;color:var(--acero)}
+
+/* ── Listas de viñeta numerada ────────────────────────────────────── */
+ul.chk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+ul.chk li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15px;line-height:1.56;color:var(--tinta-2)}
+ul.chk .nro{
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--naranja);
+  padding-top:4px;font-weight:500;
+}
+
+/* ── Paneles de matiz ─────────────────────────────────────────────── */
+.aviso{
+  background:var(--ambar-sv);border:1px solid color-mix(in srgb,var(--ambar) 34%,transparent);
+  border-left:3px solid var(--ambar);border-radius:3px;padding:16px 18px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.aviso .tit{
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ambar-tx);
+}
+.aviso p{font-size:15px;line-height:1.56;color:var(--tinta-2)}
+
+.estado{display:grid;gap:12px}
+@media (min-width:620px){ .estado{grid-template-columns:repeat(3,1fr)} }
+.estado .carta{border-top:3px solid var(--linea-2);padding:16px 16px 18px}
+.estado .carta.listo{border-top-color:var(--ok)}
+.estado .carta.sigue{border-top-color:var(--ambar)}
+.estado .carta .marca{color:var(--acero)}
+.estado .carta.listo .marca{color:var(--ok)}
+.estado .carta.sigue .marca{color:var(--ambar-tx)}
+.estado h3{font-size:16.5px}
+.estado p{font-size:14px}
+
+.pildora{
+  display:inline-flex;align-items:center;gap:7px;
+  border:1px solid var(--linea-2);border-radius:999px;
+  padding:6px 13px;background:var(--carta);
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.04em;color:var(--tinta-2);
+}
+.pildora i{width:5px;height:5px;border-radius:50%;background:var(--naranja);flex:none}
+
+/* ── Portada ──────────────────────────────────────────────────────── */
+#tapa{gap:22px;padding-top:30px}
+#tapa .sello{
+  display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+  background:var(--naranja-sv);border:1px solid color-mix(in srgb,var(--naranja) 28%,transparent);
+  color:var(--naranja);border-radius:999px;padding:5px 12px;
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+}
+
+/* ── Cierre ───────────────────────────────────────────────────────── */
+#cierre{gap:16px}
+#cierre h2{font-size:clamp(23px,5.8vw,31px)}
+#cierre .firma{
+  font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--acero);
+  border-top:1px solid var(--linea);padding-top:14px;line-height:1.6;
+}
+#pie{
+  border-top:1px solid var(--linea);
+  padding:16px 0 34px;margin-top:4px;
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--acero);
+  display:flex;gap:12px;flex-wrap:wrap;
+}
+#pie .der{margin-left:auto}
+
+/* ── Entradas suaves ──────────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference){
+  .sube{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+  .sube.ok{opacity:1;transform:none}
+}
+:focus-visible{outline:2px solid var(--naranja);outline-offset:3px;border-radius:2px}
+</style>
+
+</head>
+<body>
+<div id="hoja">
+
+  <!-- ── Rótulo de hoja ─────────────────────────────────────────── -->
+  <div class="rotulo-hoja">
+    <!-- Logo oficial (Logos/LOGO FORMAC OFICIAL.jpg) sin el fondo blanco.
+         En tema oscuro va la versión con el texto claro: el carbón del
+         original desaparece sobre el fondo azul noche. -->
+    <img class="logo-formac claro" src="img/logo-formac.png" alt="FORMAC · Valor en acero" width="480" height="127">
+    <img class="logo-formac oscuro" src="img/logo-formac-oscuro.png" alt="FORMAC · Valor en acero" width="480" height="127">
+    <span class="der"><span>Lám. INFO-01</span><span>Rev. 2</span></span>
+  </div>
+
+  <!-- ── Portada ────────────────────────────────────────────────── -->
+  <section id="tapa">
+    <span class="sello">Módulo de diseño de conexiones</span>
+    <h1>FORMAC – Conexiones Web</h1>
+    <p class="bajada" style="font-size:19px;max-width:54ch">
+      Un sitio donde el ingeniero dimensiona la conexión de su nave,
+      <strong>la mira en 3D antes de que exista</strong> y descarga el informe
+      con el despiece acotado, pieza por pieza.
+    </p>
+    <div class="figura">
+      <img src="img/visor-hombro.jpg"
+           alt="Visor 3D del sitio con una conexión de hombro ya dimensionada: la viga llega a la columna sobre la placa superior apernada, con el ángulo inferior y el atiesador.">
+      <div class="pie-fig"><b>Conexión de hombro</b> · viga MM500x200x4.00 a columna MM550x250x5.00 ·
+        dimensionada por el motor y dibujada por el visor del sitio</div>
+    </div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap">
+      <span class="pildora"><i></i>Hombro · Cumbrera · Anclaje</span>
+      <span class="pildora"><i></i>AISC 360-05 · ASD</span>
+      <span class="pildora"><i></i>Catálogo MM FORMAC</span>
+    </div>
+  </section>
+
+  <!-- ── Cómo se usa ────────────────────────────────────────────── -->
+  <!-- Solo los títulos de los pasos: la lámina se lee en un celular,
+       de pie, en un evento. El detalle está en el sitio. -->
+  <section class="sube">
+    <div class="cota"><span class="rotulo">Cómo se usa</span><span class="tramo"></span></div>
+    <h2>Cinco pasos, de principio a fin.</h2>
+    <ol class="flujo solo-titulos">
+      <li><span class="n">1</span><div class="txt"><h3>Eliges los perfiles del catálogo</h3></div></li>
+      <li><span class="n">2</span><div class="txt"><h3>Entras las solicitaciones</h3></div></li>
+      <li><span class="n">3</span><div class="txt"><h3>El motor dimensiona la conexión</h3></div></li>
+      <li><span class="n">4</span><div class="txt"><h3>La revisas en 3D</h3></div></li>
+      <li><span class="n">5</span><div class="txt"><h3>Descargas el informe</h3></div></li>
+    </ol>
+  </section>
+
+  <!-- ── Alcance ────────────────────────────────────────────────── -->
+  <section class="sube">
+    <div class="cota"><span class="rotulo">Alcance</span><span class="tramo"></span></div>
+    <h2>Las tres conexiones de una nave.</h2>
+    <div class="rejilla tres" style="gap:16px">
+      <div class="carta" style="padding:16px">
+        <span class="marca">CVC · Viga – Columna</span>
+        <h3>Hombro</h3>
+        <div class="figura"><img src="img/visor-hombro.jpg"
+             alt="Conexión de hombro en el visor del sitio: placa superior apernada, ángulo inferior y atiesador de la consola."></div>
+      </div>
+      <div class="carta" style="padding:16px">
+        <span class="marca">CVV · Viga – Viga</span>
+        <h3>Cumbrera</h3>
+        <div class="figura"><img src="img/conexion-cumbrera.jpg"
+             alt="Conexión de cumbrera en el visor del sitio: las dos vigas del vértice unidas por la placa de momento apernada."></div>
+      </div>
+      <div class="carta" style="padding:16px">
+        <span class="marca">ANC · Apoyo de columna</span>
+        <h3>Anclaje</h3>
+        <div class="figura"><img src="img/conexion-anclaje.jpg"
+             alt="Conexión de anclaje en el visor del sitio: la columna sobre la placa base con sus atiesadores y los pernos embebidos en la fundación."></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Visor 3D ───────────────────────────────────────────────── -->
+  <section class="sube">
+    <div class="cota"><span class="rotulo">Visualizador 3D</span><span class="tramo"></span></div>
+    <h2>Ves la pieza antes de que exista.</h2>
+    <p class="bajada">
+      El visor <strong>abre la conexión</strong>: separas las piezas con un control
+      y ves qué placa va dónde, cuántos pernos lleva y en qué orden se arma.
+    </p>
+    <!-- Explosión manejable: seis fotogramas reales del visor, capturados
+         en la aplicación con la misma conexión, que se intercambian según
+         el deslizador. No es el visor en vivo —eso vive en el sitio— pero
+         el que escanea el QR abre la conexión con el dedo. -->
+    <figure class="figura visor-vivo" id="visor">
+      <div class="marco">
+        <img src="img/expl/expl-000.jpg" data-p="0" class="on"
+             alt="El visor 3D del sitio con la conexión de hombro cerrada: la viga apoyada en la columna sobre la placa superior apernada.">
+        <img src="img/expl/expl-020.jpg" data-p="20" alt="" aria-hidden="true">
+        <img src="img/expl/expl-040.jpg" data-p="40" alt="" aria-hidden="true">
+        <img src="img/expl/expl-060.jpg" data-p="60" alt="" aria-hidden="true">
+        <img src="img/expl/expl-080.jpg" data-p="80" alt="" aria-hidden="true">
+        <img src="img/expl/expl-100.jpg" data-p="100"
+             alt="La misma conexión explotada al cien por ciento: las dos placas, el ángulo inferior, el ángulo vertical, el atiesador y los pernos separados de la viga y de la columna.">
+        <!-- Pista chica sobre la esquina de la imagen; se va sola apenas
+             la persona mueve el deslizador. No tapa la conexión ni se
+             puede tocar (pointer-events:none). -->
+        <span class="pista" id="pistaExpl" aria-hidden="true">Usa la explosión ↓</span>
+      </div>
+      <div class="mando">
+        <label for="rangoExpl">Explosión</label>
+        <input id="rangoExpl" type="range" min="0" max="100" step="20" value="0"
+               aria-describedby="pieVisor">
+        <output class="mono" id="valExpl" for="rangoExpl">0%</output>
+      </div>
+      <figcaption class="pie-fig" id="pieVisor"><b>Muévelo.</b> Son fotogramas del visor del sitio,
+        la misma conexión de hombro, abriéndose pieza por pieza</figcaption>
+    </figure>
+  </section>
+
+  <!-- ── Entregable ─────────────────────────────────────────────── -->
+  <section class="sube">
+    <div class="cota"><span class="rotulo">El entregable</span><span class="tramo"></span></div>
+    <h2>El despiece viene dibujado y acotado.</h2>
+    <!-- Va solo la lámina de despiece. La portada del informe traía el
+         esquema isométrico, que es un dibujo fijo del reporte y no
+         corresponde a ninguna conexión calculada. -->
+    <div class="figura">
+      <img src="img/plano-taller.jpg"
+           alt="Lámina de despiece con las ocho piezas CVC-01 a CVC-08 acotadas y con sus agujeros.">
+      <div class="pie-fig"><b>Esquemas de diseño</b> · CVC-01 a CVC-08, cada pieza acotada en milímetros</div>
+    </div>
+    <p class="bajada">Cada pieza sale acotada, lista para fabricar.</p>
+    <div class="cota"><span class="rotulo">Diseñas con perfiles FORMAC · cotizas con FORMAC</span><span class="tramo"></span></div>
+  </section>
+
+  <!-- ── Cierre: inscripción al Beta Tester ─────────────────────── -->
+  <!-- El que llega hasta acá se inscribe. La lámina no guarda nada: el
+       botón abre WhatsApp con el mensaje ya escrito, dirigido al número de
+       FORMAC, y la persona solo aprieta enviar. Su número llega solo con el
+       mensaje, por eso acá no se pide teléfono. La base propia del artifact
+       no sirve para esto: un visitante externo no puede escribir en ella.
+       Mientras WHATSAPP.numero esté vacío la casilla no se muestra y queda
+       solo el llamado al AGP. -->
+  <section id="cierre" class="sube">
+    <div class="llamado">
+      <span class="estado-previo">Beta Tester · cupos para el piloto</span>
+      <h2>Diseña tu próxima conexión<br><span class="acento">antes que nadie</span>.</h2>
+      <p class="bajada" id="cierreBajada">
+        Contáctate con el AGP si quieres ser parte del Beta Tester.
+      </p>
+    </div>
+
+    <form id="inscripcion" class="inscripcion" novalidate hidden>
+      <div class="campo">
+        <label for="fNombre">Nombre</label>
+        <input id="fNombre" name="nombre" type="text" autocomplete="name"
+               placeholder="Ej.: Camila Rojas" required maxlength="80">
+      </div>
+      <div class="campo">
+        <label for="fEmpresa">Empresa u oficina <span class="opcional">opcional</span></label>
+        <input id="fEmpresa" name="empresa" type="text" autocomplete="organization"
+               placeholder="Ej.: Oficina de cálculo" maxlength="80">
+      </div>
+      <div class="campo">
+        <label for="fCorreo">Correo <span class="opcional">opcional</span></label>
+        <input id="fCorreo" name="correo" type="email" autocomplete="email"
+               inputmode="email" placeholder="tu@empresa.cl" maxlength="120">
+      </div>
+      <p class="error" id="fError" role="alert" hidden></p>
+      <!-- Es un enlace y no un botón: dentro del visor de artifacts el
+           celular bloquea las ventanas que abre un script (window.open),
+           pero sí deja seguir un enlace que la persona toca. Su href se
+           mantiene armado con lo que va escribiendo. -->
+      <a id="fBoton" class="boton" href="#" target="_blank" rel="noopener"
+         role="button">Inscribirme por WhatsApp</a>
+      <p class="letra-chica">
+        Se abre WhatsApp con tu mensaje listo para enviar a FORMAC. Te contactamos
+        a ese mismo número, y tus datos los usamos solo para el piloto.
+      </p>
+    </form>
+
+    <div class="listo" id="inscripcionLista" role="status" hidden>
+      <p class="listo-tit">Se abrió WhatsApp con tu mensaje.</p>
+      <p>Aprieta <b>enviar</b> ahí para quedar inscrito. Si no se abrió,
+         <a id="fEnlace" href="#" target="_blank" rel="noopener">ábrelo acá</a>.</p>
+      <button type="button" class="boton-sec" id="fCorregir">Corregir mis datos</button>
+    </div>
+
+  </section>
+
+  <div id="pie">
+    <span>FORMAC · Conexiones Web</span>
+    <span>Lám. INFO-01 · Rev. 2</span>
+    <span class="der">Nov. 2026</span>
+  </div>
+</div>
+
+<script>
+/* Las secciones entran al acercarse. Si el navegador no trae
+   IntersectionObserver, se dejan visibles de una vez. */
+(function(){
+  "use strict";
+  var piezas = Array.prototype.slice.call(document.querySelectorAll(".sube"));
+  if (!("IntersectionObserver" in window)) {
+    piezas.forEach(function(p){ p.classList.add("ok"); });
+    return;
+  }
+  var obs = new IntersectionObserver(function(ent){
+    ent.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add("ok"); obs.unobserve(e.target); }
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.04 });
+  piezas.forEach(function(p){ obs.observe(p); });
+})();
+
+/* El deslizador no calcula nada: elige cuál de los seis fotogramas del
+   visor se ve. Los pasos son de 20 en 20 porque eso fue lo capturado. */
+(function(){
+  "use strict";
+  var fig = document.getElementById("visor");
+  if (!fig) return;
+  var rango = fig.querySelector("input[type=range]");
+  var salida = document.getElementById("valExpl");
+  var cuadros = Array.prototype.slice.call(fig.querySelectorAll(".marco img"));
+  function pintar(){
+    var v = parseInt(rango.value, 10);
+    salida.textContent = v + "%";
+    cuadros.forEach(function(im){
+      im.classList.toggle("on", parseInt(im.dataset.p, 10) === v);
+    });
+  }
+  var pista = document.getElementById("pistaExpl");
+  rango.addEventListener("input", function(){
+    if (pista) pista.classList.add("oculta");
+    pintar();
+  });
+  pintar();
+})();
+
+/* ── Inscripción al Beta Tester ─────────────────────────────────────
+   WHATSAPP.numero es el WhatsApp corporativo de FORMAC en formato
+   internacional, solo dígitos y sin "+": 56 9 XXXX XXXX → "569XXXXXXXX".
+   Vacío = sin casilla: queda solo el llamado al AGP. */
+(function(){
+  "use strict";
+  var WHATSAPP = { numero: "56978640536" };   // Área de Gestión de Proyectos (AGP)
+
+  var form = document.getElementById("inscripcion");
+  var listo = document.getElementById("inscripcionLista");
+  var bajada = document.getElementById("cierreBajada");
+  var numero = (WHATSAPP.numero || "").replace(/[^0-9]/g, "");
+  if (!form || numero.length < 10) return;
+
+  form.hidden = false;
+  bajada.textContent = "Déjanos tu nombre y el AGP te escribe para sumarte al Beta Tester.";
+
+  var nombre = document.getElementById("fNombre");
+  var empresa = document.getElementById("fEmpresa");
+  var correo = document.getElementById("fCorreo");
+  var error = document.getElementById("fError");
+  var enlace = document.getElementById("fEnlace");
+
+  var CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function marcar(campo, mal){ campo.setAttribute("aria-invalid", mal ? "true" : "false"); }
+  function avisar(txt, campo){ error.textContent = txt; error.hidden = false; if (campo) campo.focus(); }
+
+  var boton = document.getElementById("fBoton");
+
+  function armar(){
+    var n = nombre.value.trim(), em = empresa.value.trim(), c = correo.value.trim();
+    var lineas = ["Hola, quiero ser beta tester de Conexiones Web.", "", "Nombre: " + n];
+    if (em) lineas.push("Empresa: " + em);
+    if (c) lineas.push("Correo: " + c);
+    var url = "https://wa.me/" + numero + "?text=" + encodeURIComponent(lineas.join("\n"));
+    boton.href = url;
+    enlace.href = url;
+  }
+  [nombre, empresa, correo].forEach(function(campo){ campo.addEventListener("input", armar); });
+  armar();
+
+  // El toque sobre el enlace es el que abre WhatsApp. Si falta algo, se
+  // frena el enlace y se avisa; si está todo, se deja seguir.
+  boton.addEventListener("click", function(e){
+    var n = nombre.value.trim(), c = correo.value.trim();
+    marcar(nombre, !n); marcar(correo, false);
+    if (!n) { e.preventDefault(); return avisar("Falta tu nombre.", nombre); }
+    if (c && !CORREO.test(c)) {
+      e.preventDefault(); marcar(correo, true);
+      return avisar("Ese correo parece incompleto. Revísalo o déjalo en blanco.", correo);
+    }
+    error.hidden = true;
+    armar();
+    setTimeout(function(){ form.hidden = true; listo.hidden = false; }, 300);
+  });
+
+  // Enter en un campo hace lo mismo que tocar el botón.
+  form.addEventListener("submit", function(e){ e.preventDefault(); boton.click(); });
+
+  document.getElementById("fCorregir").addEventListener("click", function(){
+    listo.hidden = true; form.hidden = false; nombre.focus();
+  });
+})();
+</script>
+</body>
+</html>
