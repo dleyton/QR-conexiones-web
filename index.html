@@ -430,7 +430,6 @@ ul.chk .nro{
 
   <!-- ── Portada ────────────────────────────────────────────────── -->
   <section id="tapa">
-    <span class="sello">Módulo de diseño de conexiones</span>
     <h1>FORMAC – Conexiones Web</h1>
     <p class="bajada" style="font-size:19px;max-width:54ch">
       Calculas la conexión de tu nave,
@@ -441,7 +440,7 @@ ul.chk .nro{
       <img src="img/visor-hombro.jpg"
            alt="Visor 3D del sitio con una conexión de hombro ya dimensionada: la viga llega a la columna sobre la placa superior apernada, con el ángulo inferior y el atiesador.">
       <div class="pie-fig"><b>Conexión de hombro</b> · viga MM500x200x4,00 a columna MM550x250x5,00 ·
-        dimensionada por el motor y dibujada por el visor del sitio</div>
+        calculada en el sitio</div>
     </div>
     <div style="display:flex;gap:9px;flex-wrap:wrap">
       <span class="pildora"><i></i>Hombro · Cumbrera · Anclaje</span>
@@ -459,7 +458,7 @@ ul.chk .nro{
     <ol class="flujo solo-titulos">
       <li><span class="n">1</span><div class="txt"><h3>Eliges los perfiles del catálogo</h3></div></li>
       <li><span class="n">2</span><div class="txt"><h3>Ingresas las solicitaciones</h3></div></li>
-      <li><span class="n">3</span><div class="txt"><h3>El motor dimensiona la conexión</h3></div></li>
+      <li><span class="n">3</span><div class="txt"><h3>El sitio calcula la conexión</h3></div></li>
       <li><span class="n">4</span><div class="txt"><h3>La revisas en 3D</h3></div></li>
       <li><span class="n">5</span><div class="txt"><h3>Descargas el informe</h3></div></li>
     </ol>
@@ -471,19 +470,19 @@ ul.chk .nro{
     <h2>Las tres conexiones de una nave.</h2>
     <div class="rejilla tres" style="gap:16px">
       <div class="carta" style="padding:16px">
-        <span class="marca">CVC · Viga – Columna</span>
+        <span class="marca">Viga – Columna</span>
         <h3>Hombro</h3>
         <div class="figura"><img src="img/visor-hombro.jpg"
              alt="Conexión de hombro en el visor del sitio: placa superior apernada, ángulo inferior y atiesador de la consola."></div>
       </div>
       <div class="carta" style="padding:16px">
-        <span class="marca">CVV · Viga – Viga</span>
+        <span class="marca">Viga – Viga</span>
         <h3>Cumbrera</h3>
         <div class="figura"><img src="img/conexion-cumbrera.jpg"
              alt="Conexión de cumbrera en el visor del sitio: las dos vigas del vértice unidas por la placa de momento apernada."></div>
       </div>
       <div class="carta" style="padding:16px">
-        <span class="marca">ANC · Apoyo de columna</span>
+        <span class="marca">Apoyo de columna</span>
         <h3>Anclaje</h3>
         <div class="figura"><img src="img/conexion-anclaje.jpg"
              alt="Conexión de anclaje en el visor del sitio: la columna sobre la placa base con sus atiesadores y los pernos embebidos en la fundación."></div>
@@ -494,7 +493,7 @@ ul.chk .nro{
   <!-- ── Visor 3D ───────────────────────────────────────────────── -->
   <section class="sube">
     <div class="cota"><span class="rotulo">Visualizador 3D</span><span class="tramo"></span></div>
-    <h2>Ves la pieza antes de que exista.</h2>
+    <h2>Ábrela y mira cómo se arma.</h2>
     <p class="bajada">
       El visor <strong>abre la conexión</strong>: separas las piezas con un control
       y ves qué placa va dónde, cuántos pernos lleva y en qué orden se arma.
@@ -524,8 +523,7 @@ ul.chk .nro{
                aria-describedby="pieVisor">
         <output class="mono" id="valExpl" for="rangoExpl">0%</output>
       </div>
-      <figcaption class="pie-fig" id="pieVisor"><b>Muévelo.</b> Son fotogramas del visor del sitio,
-        la misma conexión de hombro, abriéndose pieza por pieza</figcaption>
+      <figcaption class="pie-fig" id="pieVisor"><b>Mueve el control</b> y mira cómo se abre la conexión de hombro.</figcaption>
     </figure>
   </section>
 
@@ -539,9 +537,9 @@ ul.chk .nro{
     <div class="figura">
       <img src="img/plano-taller.jpg"
            alt="Lámina de despiece con las ocho piezas CVC-01 a CVC-08 acotadas y con sus agujeros.">
-      <div class="pie-fig"><b>Esquemas de diseño</b> · CVC-01 a CVC-08, cada pieza acotada en milímetros</div>
+      <div class="pie-fig">Las 8 piezas de la conexión, en milímetros</div>
     </div>
-    <p class="bajada">Cada pieza sale acotada, lista para fabricar.</p>
+    <p class="bajada">Cada pieza sale lista para fabricar.</p>
     <div class="cota"><span class="rotulo">Diseñas con perfiles FORMAC · cotizas con FORMAC</span><span class="tramo"></span></div>
   </section>
 
